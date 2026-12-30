@@ -9,12 +9,10 @@
 #import "ViewController.h"
 #import "MazeScene.h"
 #import "UserPanelScene.h"
-@import iAd;
 
-@interface ViewController () <ADBannerViewDelegate>
+@interface ViewController ()
 
 @property (strong, nonatomic) UserPanelScene *skScene;
-@property (strong, nonatomic) ADBannerView *adBanner;
 
 @end
 
@@ -56,9 +54,6 @@
     
     UILongPressGestureRecognizer *se = [[UILongPressGestureRecognizer alloc] initWithTarget:scene action:@selector(exit:)];
     [self.view addGestureRecognizer:se];
-    if(self.adsEnabled){
-        [self setupAd];
-    }
 }
 
 - (void)didReceiveMemoryWarning {
@@ -82,41 +77,6 @@
 - (void)removeReminder:(NSTimer *)timer{
     UILabel *label = timer.userInfo;
     [label removeFromSuperview];
-}
-
-- (void)setupAd
-{
-    ADBannerView *banner = [[ADBannerView alloc] initWithAdType:ADAdTypeBanner];
-    banner.center = CGPointMake(self.view.bounds.size.width / 2, self.view.bounds.size.height - banner.bounds.size.height / 2);
-    banner.delegate = self;
-    banner.hidden = YES;
-    self.adBanner = banner;
-    [super.view addSubview:banner];
-}
-
-- (void)resetADPosition:(Zoom)zoom
-{
-    switch (zoom) {
-        case ZoomedIn:
-            self.adBanner.center = CGPointMake(self.view.bounds.size.width / 2, /*self.view.bounds.size.height - */self.adBanner.bounds.size.height / 2);
-            break;
-            case ZoomedOut:
-            self.adBanner.center = CGPointMake(self.view.bounds.size.width / 2, self.view.bounds.size.height - self.adBanner.bounds.size.height / 2);
-        default:
-            break;
-    }
-}
-
-- (void)bannerViewDidLoadAd:(ADBannerView *)banner
-{
-    banner.hidden = NO;
-    
-}
-
-- (void)bannerView:(ADBannerView *)banner didFailToReceiveAdWithError:(NSError *)error
-{
-    NSLog(@"ADError");
-    
 }
 
 

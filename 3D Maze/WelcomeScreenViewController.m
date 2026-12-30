@@ -14,7 +14,6 @@
 @property (weak, nonatomic) IBOutlet UISlider *sliderUp;
 @property (weak, nonatomic) IBOutlet UISlider *sliderDown;
 @property (weak, nonatomic) IBOutlet UILabel *indicator;
-@property (weak, nonatomic) IBOutlet UISwitch *adSwitch;
 @property (weak, nonatomic) IBOutlet UISlider *responseSlider;
 
 @end
@@ -40,20 +39,13 @@
 }
 - (IBAction)startGame:(id)sender {
     self.indicator.text = @"Loading, please wait......";
-    
-    
-    dispatch_async(dispatch_queue_create("create maze", NULL), ^{
-        ViewController * vc = [self.storyboard instantiateViewControllerWithIdentifier:@"game vc"];
-        vc.mazeWidth = (int)self.sliderUp.value;
-        vc.mazeHeight = (int)self.sliderDown.value;
-        vc.adsEnabled = self.adSwitch.on;
-        vc.animationDuration = self.responseSlider.value;
-        ImageViewController *ivc = [self.storyboard instantiateViewControllerWithIdentifier:@"ImageViewController"];
-        ivc.segueingVC = vc;
-        dispatch_async(dispatch_get_main_queue(), ^{
-            [self presentViewController:ivc animated:YES completion:nil];
-        });
-    });
+    ViewController * vc = [self.storyboard instantiateViewControllerWithIdentifier:@"game vc"];
+    vc.mazeWidth = (int)self.sliderUp.value;
+    vc.mazeHeight = (int)self.sliderDown.value;
+    vc.animationDuration = self.responseSlider.value;
+    ImageViewController *ivc = [self.storyboard instantiateViewControllerWithIdentifier:@"ImageViewController"];
+    ivc.segueingVC = vc;
+    [self presentViewController:ivc animated:YES completion:nil];
 }
 
 

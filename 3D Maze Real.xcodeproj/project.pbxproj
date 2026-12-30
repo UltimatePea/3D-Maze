@@ -30,7 +30,6 @@
 		E76AA1941AAF838A000637AA /* UserPanelScene.m in Sources */ = {isa = PBXBuildFile; fileRef = E76AA1931AAF838A000637AA /* UserPanelScene.m */; };
 		E76AA1961AAF8392000637AA /* SpriteKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E76AA1951AAF8392000637AA /* SpriteKit.framework */; };
 		E76AA1981AAF85E6000637AA /* Xcode.png in Resources */ = {isa = PBXBuildFile; fileRef = E76AA1971AAF85E6000637AA /* Xcode.png */; };
-		E76AA19A1AAFA8C8000637AA /* waiting for ads.png in Resources */ = {isa = PBXBuildFile; fileRef = E76AA1991AAFA8C8000637AA /* waiting for ads.png */; };
 		E76AA19D1AAFB081000637AA /* WelcomeScreenViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = E76AA19C1AAFB081000637AA /* WelcomeScreenViewController.m */; };
 		E76AA1F51AB0CE40000637AA /* william_wall_01_D.png in Resources */ = {isa = PBXBuildFile; fileRef = E76AA1F41AB0CE40000637AA /* william_wall_01_D.png */; };
 		E76AA2001AB0CF78000637AA /* ground_grass_gen_01.png in Resources */ = {isa = PBXBuildFile; fileRef = E76AA1F61AB0CF78000637AA /* ground_grass_gen_01.png */; };
@@ -95,7 +94,6 @@
 		E76AA1931AAF838A000637AA /* UserPanelScene.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = UserPanelScene.m; sourceTree = "<group>"; };
 		E76AA1951AAF8392000637AA /* SpriteKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SpriteKit.framework; path = System/Library/Frameworks/SpriteKit.framework; sourceTree = SDKROOT; };
 		E76AA1971AAF85E6000637AA /* Xcode.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Xcode.png; sourceTree = "<group>"; };
-		E76AA1991AAFA8C8000637AA /* waiting for ads.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "waiting for ads.png"; sourceTree = "<group>"; };
 		E76AA19B1AAFB081000637AA /* WelcomeScreenViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = WelcomeScreenViewController.h; sourceTree = "<group>"; };
 		E76AA19C1AAFB081000637AA /* WelcomeScreenViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = WelcomeScreenViewController.m; sourceTree = "<group>"; };
 		E76AA1F41AB0CE40000637AA /* william_wall_01_D.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = william_wall_01_D.png; sourceTree = "<group>"; };
@@ -157,7 +155,6 @@
 				E758EB291AAC688E002A2F6A /* AppDelegate.h */,
 				E758EB2A1AAC688E002A2F6A /* AppDelegate.m */,
 				E76AA1971AAF85E6000637AA /* Xcode.png */,
-				E76AA1991AAFA8C8000637AA /* waiting for ads.png */,
 				E76AA1F41AB0CE40000637AA /* william_wall_01_D.png */,
 				E711FC721AB894F0007D34AB /* eye.png */,
 				E72BF9D41B2AE5D900ED7BF9 /* tutor.png */,
@@ -287,7 +284,7 @@
 				TargetAttributes = {
 					E758EB211AAC688D002A2F6A = {
 						CreatedOnToolsVersion = 6.1.1;
-						DevelopmentTeam = RG37NH3E5V;
+						DevelopmentTeam = J86KR7GNKN;
 					};
 					E758EB3D1AAC688E002A2F6A = {
 						CreatedOnToolsVersion = 6.1.1;
@@ -300,6 +297,7 @@
 			developmentRegion = English;
 			hasScannedForEncodings = 0;
 			knownRegions = (
+				English,
 				en,
 				Base,
 			);
@@ -326,7 +324,6 @@
 				E76AA2081AB0CF78000637AA /* ground_grass_gen_09.png in Resources */,
 				E711FC731AB894F0007D34AB /* eye.png in Resources */,
 				E76AA2061AB0CF78000637AA /* ground_grass_gen_07.png in Resources */,
-				E76AA19A1AAFA8C8000637AA /* waiting for ads.png in Resources */,
 				E72BF9D51B2AE5D900ED7BF9 /* tutor.png in Resources */,
 				E76AA2001AB0CF78000637AA /* ground_grass_gen_01.png in Resources */,
 				E76AA1F51AB0CE40000637AA /* william_wall_01_D.png in Resources */,
@@ -492,7 +489,9 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon-1";
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				DEVELOPMENT_TEAM = J86KR7GNKN;
 				INFOPLIST_FILE = "3D Maze/Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				PRODUCT_NAME = "3D Maze Real";
 				PROVISIONING_PROFILE = "";
@@ -506,7 +505,9 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon-1";
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				DEVELOPMENT_TEAM = J86KR7GNKN;
 				INFOPLIST_FILE = "3D Maze/Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				PRODUCT_NAME = "3D Maze Real";
 				PROVISIONING_PROFILE = "";

@@ -10,7 +10,7 @@
 #import "CoordinateManager.h"
 
 
-@interface MazeScene () <SCNPhysicsContactDelegate,UIAlertViewDelegate>
+@interface MazeScene () <SCNPhysicsContactDelegate>
 
 @property (strong, nonatomic) Maze *maze;
 @property (strong, nonatomic) NSMutableArray *walls;
@@ -332,34 +332,32 @@
     }
     [self updateChampionPosition];
     if ([self.championPosition isEqualToPosition:[Position positionWithX:0 withY:0]]) {
-#define ALERT_TITLE_VICTORY @"SUCCESS"
-#define OK @"OK"
-#define ALERT_TITLE_EXIT @"Exit"
-        [[[UIAlertView alloc] initWithTitle:ALERT_TITLE_VICTORY message:[NSString stringWithFormat:@"You have successfully passed a %d by %d maze. Congratulations!!!", self.maze.grid.width, self.maze.grid.height] delegate:self cancelButtonTitle:nil otherButtonTitles:OK, nil] show];
+        NSString *message = [NSString stringWithFormat:@"You have successfully passed a %d by %d maze. Congratulations!!!",
+                             self.maze.grid.width, self.maze.grid.height];
+        [self presentEndGameAlertWithTitle:@"SUCCESS" message:message allowsCancel:NO];
     }
-    
 }
 
-- (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex
+- (void)presentEndGameAlertWithTitle:(NSString *)title message:(NSString *)message allowsCancel:(BOOL)allowsCancel
 {
-    if ([alertView.title isEqualToString:ALERT_TITLE_VICTORY]&&[[alertView buttonTitleAtIndex:buttonIndex] isEqualToString:@"OK"]) {
-        [self.presentingVC dismissViewControllerAnimated:YES completion:nil];
+    ViewController *game = self.presentingVC;
+    if (game.presentedViewController || game.isBeingDismissed) {
+        return;
     }
-    if ([alertView.title isEqualToString:ALERT_TITLE_EXIT]&&[[alertView buttonTitleAtIndex:buttonIndex] isEqualToString:@"OK"]) {
-        [self.presentingVC dismissViewControllerAnimated:YES completion:nil];
-        //[alertView dismissWithClickedButtonIndex:buttonIndex animated:YES];
+
+    UIAlertController *alert = [UIAlertController alertControllerWithTitle:title
+                                                                  message:message
+                                                           preferredStyle:UIAlertControllerStyleAlert];
+    if (allowsCancel) {
+        [alert addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil]];
     }
+
+    __weak UIViewController *menu = game.presentingViewController;
+    [alert addAction:[UIAlertAction actionWithTitle:@"OK" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
+        [menu dismissViewControllerAnimated:YES completion:nil];
+    }]];
+    [game presentViewController:alert animated:YES completion:nil];
 }
-
-
-
-//- (void)physicsWorld:(SCNPhysicsWorld *)world didBeginContact:(SCNPhysicsContact *)contact
-//{
-//    [contact.nodeA.physicsBody clearAllForces];
-//    [contact.nodeB.physicsBody clearAllForces];
-//    [contact.nodeA removeAllActions];
-//    [contact.nodeB removeAllActions];
-//}
 
 - (void)renderer:(id<SCNSceneRenderer>)aRenderer didSimulatePhysicsAtTime:(NSTimeInterval)time
 {
@@ -380,13 +378,11 @@
             self.cameraNode.eulerAngles = SCNVector3Make(M_PI_2, 0, 0);
             self.cameraNode.position = SCNVector3Make(0, 0, NODE_HEIGHT / 4);
             self.cameraNode.camera.zFar = NODE_HEIGHT * 10;
-            [self.presentingVC resetADPosition:ZoomedIn];
         } else {
             self.isZoomedIn = NO;
             self.cameraNode.position = SCNVector3Make(0, - NODE_HEIGHT / 2 , NODE_HEIGHT );
             self.cameraNode.eulerAngles = SCNVector3Make(1, 0, 0);
             self.cameraNode.camera.automaticallyAdjustsZRange = YES;
-            [self.presentingVC resetADPosition:ZoomedOut];
         }
         [SCNTransaction commit];
     }
@@ -394,11 +390,11 @@
 
 - (void)exit:(UILongPressGestureRecognizer *)sender
 {
-    [self saveScene];
     if (sender.state != UIGestureRecognizerStateBegan) {
         return;
     }
-    [[[UIAlertView alloc] initWithTitle:ALERT_TITLE_EXIT message:[NSString stringWithFormat:@"Are you sure to exit?"] delegate:self cancelButtonTitle:@"Cancel" otherButtonTitles:OK, nil] show];
+    [self saveScene];
+    [self presentEndGameAlertWithTitle:@"Exit" message:@"Are you sure you want to exit?" allowsCancel:YES];
 }
 
 - (void)saveScene
